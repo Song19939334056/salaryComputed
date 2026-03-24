@@ -1,0 +1,41 @@
+/* custom-tab-bar/index.wxss */
+
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 112rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #f0f4f7;
+  display: flex;
+  box-shadow:
+    0 -4rpx 20rpx rgba(43, 52, 55, 0.08),
+    -2rpx -2rpx 8rpx rgba(255, 255, 255, 0.9);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  transition: all 0.2s ease;
+}
+
+.tab-icon {
+  font-size: 44rpx;
+  line-height: 1;
+}
+
+.tab-label {
+  font-size: 20rpx;
+  color: #737c80;
+  font-weight: 500;
+}
+
+.tab-item.active .tab-label {
+  color: #006e37;
+  font-weight: 700;
+}

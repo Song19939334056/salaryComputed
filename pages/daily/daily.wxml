@@ -1,0 +1,118 @@
+<!--pages/daily/daily.wxml-->
+<view class="container" style="padding-top: {{statusBarHeight}}px;">
+
+  <!-- 月份切换 -->
+  <view class="month-card neu-convex">
+    <view class="month-nav" bindtap="prevMonth">
+      <text class="nav-arrow">‹</text>
+    </view>
+    <text class="month-label">{{monthLabel}}</text>
+    <view class="month-nav" bindtap="nextMonth">
+      <text class="nav-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 汇总卡片 -->
+  <view class="summary-card neu-convex">
+    <view class="summary-row">
+      <text class="summary-key">当月总业绩</text>
+      <text class="summary-val">¥ {{totalPerf}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-row">
+      <view class="summary-left">
+        <text class="summary-key">全勤</text>
+        <switch checked="{{fullAttendance}}" bindchange="onFullAttendanceChange" color="#006e37" style="transform:scale(0.8);margin-left:-8rpx;" />
+      </view>
+      <text class="summary-salary">¥ {{estimatedSalary}}</text>
+    </view>
+    <view class="summary-tier neu-concave" wx:if="{{totalPerfNum > 0}}">
+      <text class="tier-text">{{tierLabel}} · 提点{{rateText}}</text>
+    </view>
+  </view>
+
+  <!-- 新增按钮 -->
+  <view class="add-btn neu-convex" bindtap="onShowAdd">
+    <text class="add-icon">＋</text>
+    <text class="add-text">新增业绩</text>
+  </view>
+
+  <!-- 每日记录列表 -->
+  <scroll-view class="records-list" scroll-y>
+    <view wx:if="{{records.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无记录，点击上方按钮添加</text>
+    </view>
+    <view
+      wx:for="{{records}}"
+      wx:key="id"
+      class="record-card neu-convex"
+    >
+      <view class="record-left">
+        <text class="record-day">{{item.day}}</text>
+        <text class="record-unit">日</text>
+      </view>
+      <view class="record-mid">
+        <text class="record-note" wx:if="{{item.note}}">{{item.note}}</text>
+        <text class="record-note empty-note" wx:else>无备注</text>
+      </view>
+      <text class="record-perf">¥ {{item.performanceLabel}}</text>
+      <view class="record-del" catchtap="onDelete" data-id="{{item.id}}">
+        <text class="del-icon">✕</text>
+      </view>
+    </view>
+  </scroll-view>
+
+</view>
+
+<!-- 新增弹窗 -->
+<view class="modal-mask" wx:if="{{showAdd}}" bindtap="onHideAdd">
+  <view class="modal-card neu-convex" catchtap="">
+    <text class="modal-title">新增业绩</text>
+
+    <view class="modal-field">
+      <text class="field-label">日期</text>
+      <view class="field-input neu-concave">
+        <input
+          type="number"
+          placeholder="几号（1-31）"
+          placeholder-class="field-placeholder"
+          value="{{inputDay}}"
+          bindinput="onDayInput"
+          maxlength="2"
+        />
+      </view>
+    </view>
+
+    <view class="modal-field">
+      <text class="field-label">业绩金额</text>
+      <view class="field-input neu-concave">
+        <input
+          type="digit"
+          placeholder="输入金额"
+          placeholder-class="field-placeholder"
+          value="{{inputPerf}}"
+          bindinput="onPerfInput"
+        />
+      </view>
+    </view>
+
+    <view class="modal-field">
+      <text class="field-label">备注</text>
+      <view class="field-input neu-concave">
+        <input
+          type="text"
+          placeholder="选填"
+          placeholder-class="field-placeholder"
+          value="{{inputNote}}"
+          bindinput="onNoteInput"
+        />
+      </view>
+    </view>
+
+    <view class="modal-actions">
+      <view class="modal-btn cancel neu-convex" bindtap="onHideAdd">取消</view>
+      <view class="modal-btn confirm" bindtap="onConfirmAdd">确认</view>
+    </view>
+  </view>
+</view>
