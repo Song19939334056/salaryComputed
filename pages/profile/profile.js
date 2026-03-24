@@ -5,7 +5,7 @@ Page({
   handleAbout() {
     wx.showModal({
       title: '关于',
-      content: '珩逸教育薪资计算系统\n版本: 1.0.0\n\n简单易用的薪资计算工具',
+      content: '薪资计算系统\n版本: 1.0.0\n\n简单易用的薪资计算工具',
       showCancel: false
     })
   },
