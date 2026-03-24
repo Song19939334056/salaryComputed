@@ -1,0 +1,103 @@
+<!--pages/salary/salary.wxml-->
+<view class="container" style="padding-top: {{statusBarHeight}}px;">
+
+  <!-- Header: Estimated Earnings -->
+  <view class="header-card neu-convex">
+    <view class="wallet-icon">
+      <text class="icon-text">💰</text>
+    </view>
+    <text class="header-label">预估薪资总计</text>
+    <text class="header-amount">¥ {{displayTotal}}</text>
+  </view>
+
+  <!-- Input Form Card -->
+  <view class="form-card neu-convex">
+
+    <!-- Sales Input -->
+    <view class="input-group">
+      <text class="input-label">业绩</text>
+      <view class="input-wrap neu-concave">
+        <text class="input-icon">📈</text>
+        <input
+          class="text-input"
+          type="digit"
+          placeholder="输入金额"
+          placeholder-class="input-placeholder"
+          value="{{performance}}"
+          bindinput="onPerformanceInput"
+        />
+      </view>
+    </view>
+
+    <!-- Full Attendance Toggle -->
+    <view class="toggle-row">
+      <view class="toggle-info">
+        <text class="toggle-title">全勤</text>
+        <text class="toggle-desc">奖金将自动结算</text>
+      </view>
+      <switch
+        class="toggle-switch"
+        checked="{{fullAttendance}}"
+        bindchange="onFullAttendanceChange"
+        color="#006e37"
+      />
+    </view>
+
+  </view>
+
+  <!-- Results Section -->
+  <view class="result-card neu-convex {{resultLeaving ? 'result-out' : ''}}" wx:if="{{showResult || resultLeaving}}">
+    <text class="section-title">计算结果</text>
+
+    <view class="result-rows">
+      <view class="result-row">
+        <text class="row-label">业绩</text>
+        <text class="row-value">{{result.performance}}</text>
+      </view>
+      <view class="result-row">
+        <text class="row-label">提点</text>
+        <text class="row-value">{{result.rateText}}</text>
+      </view>
+      <view class="result-row">
+        <text class="row-label">提成</text>
+        <text class="row-value positive">+{{result.commission}}</text>
+      </view>
+      <view class="result-row">
+        <text class="row-label">奖金</text>
+        <text class="row-value positive">+{{result.bonus}}</text>
+      </view>
+      <view class="result-row" wx:if="{{fullAttendance}}">
+        <text class="row-label">全勤奖</text>
+        <text class="row-value positive">+{{result.attendance}}</text>
+      </view>
+    </view>
+
+    <!-- Tier Highlight -->
+    <view class="tier-box neu-concave">
+      <text class="tier-label">当前档位: {{result.tierLabel}}</text>
+      <text class="tier-desc">提点{{result.rateText}}, 奖金{{result.bonusNum}}元</text>
+    </view>
+
+    <!-- Total -->
+    <view class="total-row">
+      <text class="total-label">合计</text>
+      <text class="total-value">{{result.total}}</text>
+    </view>
+  </view>
+
+  <!-- Rules Section -->
+  <view class="rules-section">
+    <text class="rules-header">计算规则</text>
+    <view class="rules-card neu-concave">
+      <view class="rules-inner">
+        <view class="rules-icon-wrap neu-convex">
+          <text class="rules-icon">ℹ️</text>
+        </view>
+        <view class="rules-text-block">
+          <text class="rules-formula">合计 = 3300 (底薪) + (业绩 × 提点) + 奖金 + 全勤</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

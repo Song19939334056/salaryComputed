@@ -1,0 +1,31 @@
+<!--pages/list/list.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索..." value="{{searchText}}" bindinput="onSearchInput" />
+    <text class="search-btn" bindtap="onSearch">搜索</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list-container">
+    <block wx:for="{{listData}}" wx:key="id">
+      <view class="list-item" bindtap="onItemTap" data-id="{{item.id}}">
+        <image class="item-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="item-content">
+          <text class="item-title">{{item.title}}</text>
+          <text class="item-desc">{{item.desc}}</text>
+          <view class="item-footer">
+            <text class="item-time">{{item.time}}</text>
+            <text class="item-tag">{{item.tag}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}">
+    <text wx:if="{{loading}}">加载中...</text>
+    <text wx:else bindtap="loadMore">点击加载更多</text>
+  </view>
+</view>

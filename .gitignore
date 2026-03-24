@@ -1,0 +1,31 @@
+# 微信小程序
+.project.config.json
+miniprogram_npm/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Node modules (如果使用npm)
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# Logs
+*.log
+
+# Build
+dist/
+build/
+
+# Stitch 开发临时文件
+stitch_exports/
+stitch_get_screen_schema.txt
+stitch_tools.txt
+stitch_urls.txt
+url_probe.txt

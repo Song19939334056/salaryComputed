@@ -1,0 +1,16 @@
+{
+  "name": "miniprogram-template",
+  "version": "1.0.0",
+  "description": "微信小程序模板项目",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "miniprogram",
+    "wechat",
+    "template"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,367 @@
+/* pages/salary/salary.wxss */
+
+/* ===== Base ===== */
+page {
+  background-color: #f0f4f7;
+  font-family: -apple-system, 'PingFang SC', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+  padding: 40rpx 32rpx 80rpx;
+  min-height: 100vh;
+}
+
+/* ===== Neumorphic ===== */
+.neu-convex {
+  box-shadow:
+    -6rpx -6rpx 14rpx rgba(255, 255, 255, 0.85),
+    6rpx 6rpx 16rpx rgba(43, 52, 55, 0.10);
+  background-color: #f0f4f7;
+}
+
+.neu-concave {
+  box-shadow:
+    inset 4rpx 4rpx 10rpx rgba(43, 52, 55, 0.07),
+    inset -4rpx -4rpx 10rpx rgba(255, 255, 255, 0.9);
+  background-color: #e8edf0;
+}
+
+/* ===== Header Card ===== */
+.header-card {
+  border-radius: 64rpx;
+  padding: 48rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.wallet-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(0, 110, 55, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.icon-text {
+  font-size: 48rpx;
+}
+
+.header-label {
+  font-size: 26rpx;
+  color: #586064;
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.header-amount {
+  font-size: 72rpx;
+  font-weight: 800;
+  color: #2b3437;
+  letter-spacing: -2rpx;
+}
+
+/* ===== Form Card ===== */
+.form-card {
+  border-radius: 80rpx;
+  padding: 64rpx 56rpx 48rpx;
+  margin-bottom: 32rpx;
+}
+
+/* Input Group */
+.input-group {
+  margin-bottom: 48rpx;
+}
+
+.input-label {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #586064;
+  margin-bottom: 16rpx;
+  margin-left: 8rpx;
+}
+
+.input-wrap {
+  border-radius: 32rpx;
+  padding: 28rpx 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.input-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.text-input {
+  flex: 1;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2b3437;
+  background: transparent;
+  border: none;
+}
+
+.input-placeholder {
+  color: rgba(115, 124, 128, 0.5);
+  font-weight: 400;
+}
+
+/* Toggle Row */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8rpx;
+}
+
+.toggle-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2b3437;
+  margin-bottom: 4rpx;
+}
+
+.toggle-desc {
+  font-size: 22rpx;
+  color: #586064;
+}
+
+.toggle-switch {
+  transform: scale(0.9);
+}
+
+/* Calculate Button */
+.calc-btn {
+  border-radius: 9999rpx;
+  background: linear-gradient(135deg, #006e37 0%, #004f28 100%);
+  padding: 40rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  box-shadow:
+    -4rpx -4rpx 10rpx rgba(255, 255, 255, 0.3),
+    6rpx 6rpx 16rpx rgba(0, 110, 55, 0.35);
+}
+
+.btn-pressed {
+  box-shadow:
+    inset 4rpx 4rpx 8rpx rgba(0, 0, 0, 0.2),
+    inset -4rpx -4rpx 8rpx rgba(255, 255, 255, 0.1) !important;
+  transform: scale(0.97);
+}
+
+.btn-icon {
+  font-size: 40rpx;
+}
+
+.btn-text {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #e8ffe8;
+  letter-spacing: 4rpx;
+}
+
+/* ===== Result Card ===== */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(40rpx); }
+}
+
+.result-card {
+  border-radius: 80rpx;
+  padding: 64rpx 56rpx;
+  margin-bottom: 32rpx;
+  animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.result-out {
+  animation: slideDown 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.section-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2b3437;
+  margin-bottom: 40rpx;
+}
+
+.result-rows {
+  margin-bottom: 32rpx;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid rgba(170, 179, 183, 0.15);
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.row-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #586064;
+}
+
+.row-value {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2b3437;
+}
+
+.row-value.positive {
+  color: #006e37;
+}
+
+/* Tier Box */
+.tier-box {
+  border-radius: 32rpx;
+  padding: 32rpx 36rpx;
+  margin-bottom: 40rpx;
+}
+
+.tier-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #006e37;
+  margin-bottom: 8rpx;
+}
+
+.tier-desc {
+  font-size: 22rpx;
+  color: #586064;
+}
+
+/* Total */
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 32rpx;
+  border-top: 1rpx solid rgba(170, 179, 183, 0.15);
+}
+
+.total-label {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2b3437;
+}
+
+.total-value {
+  font-size: 64rpx;
+  font-weight: 800;
+  color: #006e37;
+  letter-spacing: -2rpx;
+  line-height: 1;
+}
+
+/* ===== Rules Section ===== */
+.rules-section {
+  margin-bottom: 32rpx;
+}
+
+.rules-header {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #586064;
+  letter-spacing: 2rpx;
+  margin-bottom: 20rpx;
+  margin-left: 8rpx;
+}
+
+.rules-card {
+  border-radius: 64rpx;
+  padding: 48rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.rules-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 32rpx;
+}
+
+.rules-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rules-icon {
+  font-size: 36rpx;
+}
+
+.rules-text-block {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.rules-formula {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #2b3437;
+  line-height: 1.7;
+}
+
+/* ===== Stat Cards ===== */
+.stats-grid {
+  display: flex;
+  gap: 24rpx;
+}
+
+.stat-card {
+  flex: 1;
+  border-radius: 48rpx;
+  padding: 40rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.stat-icon {
+  font-size: 44rpx;
+}
+
+.stat-sub {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #586064;
+  letter-spacing: 2rpx;
+}
+
+.stat-val {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #2b3437;
+}

@@ -1,0 +1,60 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">计算记录</text>
+    <text class="header-desc">共 {{historyList.length}} 条</text>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="history-list" wx:if="{{historyList.length > 0}}">
+    <view class="history-item" wx:for="{{historyList}}" wx:key="date" bindtap="onItemTap" data-index="{{index}}">
+      <view class="item-header">
+        <text class="item-date">{{item.dateStr}}</text>
+        <text class="item-time">{{item.timeStr}}</text>
+      </view>
+      
+      <view class="item-content">
+        <view class="info-row">
+          <text class="info-label">业绩</text>
+          <text class="info-value">{{item.performance}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">提点</text>
+          <text class="info-value">{{item.commissionRate}}%</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">提成</text>
+          <text class="info-value positive">+{{item.commission}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">奖金</text>
+          <text class="info-value positive">+{{item.bonus}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.isFullAttendance}}">
+          <text class="info-label">全勤</text>
+          <text class="info-value positive">+300.00</text>
+        </view>
+      </view>
+
+      <view class="item-footer">
+        <text class="footer-label">合计</text>
+        <text class="footer-value">{{item.totalSalary}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{historyList.length === 0}}">
+    <text class="empty-icon">📊</text>
+    <text class="empty-text">暂无计算记录</text>
+    <text class="empty-desc">开始计算后记录会保存在这里</text>
+    <button class="btn-go-calculate" bindtap="goToCalculate">去计算</button>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="footer-actions" wx:if="{{historyList.length > 0}}">
+    <button class="btn-clear" bindtap="onClearHistory">清空</button>
+    <button class="btn-export" bindtap="onExport">导出</button>
+  </view>
+</view>

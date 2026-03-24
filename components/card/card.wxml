@@ -1,0 +1,13 @@
+<!--components/card/card.wxml-->
+<view class="card-component">
+  <view class="card-header" wx:if="{{title}}">
+    <text class="card-title">{{title}}</text>
+    <slot name="header" wx:if="{{useHeaderSlot}}"></slot>
+  </view>
+  <view class="card-body">
+    <slot></slot>
+  </view>
+  <view class="card-footer" wx:if="{{useFooter}}">
+    <slot name="footer"></slot>
+  </view>
+</view>
