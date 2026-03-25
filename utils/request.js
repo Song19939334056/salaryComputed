@@ -1,4 +1,6 @@
 // utils/request.js
+import loadingManager from './loadingManager'
+
 const app = getApp()
 
 /**
@@ -17,10 +19,7 @@ const request = (options) => {
 
   // 显示加载提示
   if (showLoading) {
-    wx.showLoading({
-      title: loadingText,
-      mask: true
-    })
+    loadingManager.show(loadingText)
   }
 
   // 获取token
@@ -38,7 +37,7 @@ const request = (options) => {
       },
       success: (res) => {
         if (showLoading) {
-          wx.hideLoading()
+          loadingManager.hide()
         }
 
         if (res.statusCode === 200) {
@@ -62,7 +61,7 @@ const request = (options) => {
       },
       fail: (err) => {
         if (showLoading) {
-          wx.hideLoading()
+          loadingManager.hide()
         }
         wx.showToast({
           title: '网络错误',

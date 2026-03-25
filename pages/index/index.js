@@ -1,5 +1,5 @@
 // pages/index/index.js
-const { calcSalary } = require('../../utils/salary')
+const { calcSalary, fmt } = require('../../utils/salary')
 
 // Ease-out cubic
 function easeOut(t) {

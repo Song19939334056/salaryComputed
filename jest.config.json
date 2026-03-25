@@ -1,0 +1,15 @@
+{
+  "testEnvironment": "node",
+  "testMatch": ["**/*.test.js"],
+  "collectCoverageFrom": [
+    "pages/**/*.js",
+    "utils/**/*.js",
+    "!pages/**/daily.test.js"
+  ],
+  "coveragePathIgnorePatterns": [
+    "/node_modules/",
+    "/cloudfunctions/"
+  ],
+  "transform": {},
+  "verbose": true
+}

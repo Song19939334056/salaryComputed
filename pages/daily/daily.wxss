@@ -6,8 +6,18 @@ page {
 }
 
 .container {
-  padding: 32rpx 32rpx 180rpx;
+  padding: 0 32rpx 180rpx;
   min-height: 100vh;
+}
+
+/* ===== 固定顶部 ===== */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #f0f4f7;
+  margin: 0 -32rpx;
+  padding: 0 32rpx 8rpx;
 }
 
 .neu-convex {
@@ -106,14 +116,20 @@ page {
 }
 
 /* ===== 新增按钮 ===== */
+.action-buttons {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
 .add-btn {
+  flex: 1;
   border-radius: 48rpx;
   padding: 32rpx 0;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12rpx;
-  margin-bottom: 24rpx;
 }
 
 .add-icon {
@@ -129,9 +145,152 @@ page {
   color: #006e37;
 }
 
+.refund-btn {
+  flex: 1;
+  border-radius: 48rpx;
+  padding: 32rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.refund-icon {
+  font-size: 40rpx;
+  color: #d32f2f;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.refund-text {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #d32f2f;
+}
+
 /* ===== 记录列表 ===== */
-.records-list {
-  max-height: 60vh;
+.records-card {
+  border-radius: 48rpx;
+  padding: 32rpx 40rpx;
+  margin-bottom: 24rpx;
+  position: relative;
+}
+
+.day-header {
+  position: absolute;
+  top: 32rpx;
+  left: 40rpx;
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.day-number {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #2b3437;
+  line-height: 1;
+}
+
+.day-unit {
+  font-size: 22rpx;
+  color: #586064;
+}
+
+.day-items {
+  margin-top: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.day-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+}
+
+.item-divider {
+  border-bottom: 1rpx solid rgba(170,179,183,0.2);
+}
+
+.item-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  flex: 1;
+  line-height: 1;
+}
+
+.label-add {
+  color: #006e37;
+}
+
+.label-refund {
+  color: #d32f2f;
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.item-perf {
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.perf-add {
+  color: #006e37;
+}
+
+.perf-refund {
+  color: #d32f2f;
+}
+
+.item-del {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  transition: background-color 0.2s;
+}
+
+.item-del:active {
+  background-color: rgba(170,179,183,0.1);
+}
+
+.del-icon {
+  font-size: 28rpx;
+  color: #aab3b7;
+  line-height: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(170,179,183,0.2);
+}
+
+.total-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #586064;
+}
+
+.total-value {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #006e37;
 }
 
 .empty-state {
@@ -147,15 +306,6 @@ page {
 .empty-text {
   font-size: 26rpx;
   color: #737c80;
-}
-
-.record-card {
-  border-radius: 40rpx;
-  padding: 32rpx 40rpx;
-  margin-bottom: 16rpx;
-  display: flex;
-  align-items: center;
-  gap: 24rpx;
 }
 
 .record-left {
@@ -210,6 +360,12 @@ page {
 .del-icon {
   font-size: 28rpx;
   color: #aab3b7;
+  line-height: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ===== 弹窗 ===== */
@@ -225,7 +381,16 @@ page {
 .modal-card {
   width: 100%;
   border-radius: 48rpx 48rpx 0 0;
-  padding: 48rpx 56rpx 80rpx;
+  padding: 48rpx 56rpx 0;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
 }
 
 .modal-title {
@@ -267,10 +432,30 @@ page {
   font-weight: 400;
 }
 
+.field-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-val {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2b3437;
+  line-height: 1;
+}
+
+.picker-arrow {
+  font-size: 36rpx;
+  color: #586064;
+  line-height: 1;
+}
+
 .modal-actions {
   display: flex;
   gap: 24rpx;
-  margin-top: 48rpx;
+  padding: 32rpx 0 calc(120rpx + env(safe-area-inset-bottom));
+  flex-shrink: 0;
 }
 
 .modal-btn {
@@ -292,4 +477,133 @@ page {
   background: linear-gradient(135deg, #006e37 0%, #004f28 100%);
   color: #e8ffe8;
   box-shadow: 4rpx 4rpx 12rpx rgba(0,110,55,0.3);
+}
+
+/* ===== 删除确认弹窗 ===== */
+.delete-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(43,52,55,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.delete-card {
+  width: 560rpx;
+  border-radius: 48rpx;
+  padding: 56rpx 48rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.delete-icon-wrap {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 28rpx;
+  background: rgba(211,47,47,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+}
+
+.delete-icon {
+  font-size: 48rpx;
+  line-height: 1;
+}
+
+.delete-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2b3437;
+}
+
+.delete-desc {
+  font-size: 26rpx;
+  color: #737c80;
+  margin-bottom: 16rpx;
+}
+
+.delete-actions {
+  display: flex;
+  gap: 24rpx;
+  width: 100%;
+  margin-top: 8rpx;
+}
+
+.delete-btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.delete-btn.cancel {
+  color: #586064;
+}
+
+.delete-btn.confirm {
+  background: linear-gradient(135deg, #d32f2f 0%, #a02020 100%);
+  color: #fff;
+  box-shadow: 4rpx 4rpx 12rpx rgba(211,47,47,0.3);
+}
+
+/* ===== 弹框动画 ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes scaleOut {
+  from { transform: scale(1);    opacity: 1; }
+  to   { transform: scale(0.85); opacity: 0; }
+}
+
+.modal-mask {
+  animation: fadeIn 0.25s ease;
+}
+.modal-mask.leaving {
+  animation: fadeOut 0.25s ease forwards;
+}
+.modal-card {
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.1, 0.64, 1);
+}
+.modal-card.leaving {
+  animation: slideDown 0.25s ease forwards;
+}
+
+.delete-mask {
+  animation: fadeIn 0.2s ease;
+}
+.delete-mask.leaving {
+  animation: fadeOut 0.2s ease forwards;
+}
+.delete-card {
+  animation: scaleIn 0.25s cubic-bezier(0.34, 1.1, 0.64, 1);
+}
+.delete-card.leaving {
+  animation: scaleOut 0.2s ease forwards;
 }
